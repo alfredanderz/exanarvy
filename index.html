@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <title>examen camara mapas</title>
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <style>
+      video,
+      canvas {
+        width: 100%;
+        max-width: 400px;
+      }
+
+      #map {
+        height: 300px;
+        margin-top: 1rem;
+      }
+
+      .generalcontenedor {
+        align-items: center;
+        background-color: rgb(42, 122, 165);
+      }
+      .body {
+        background-color: rgb(0, 76, 255);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div id="principal">brandon alfredo 10°b exa narvy</div>
+
+      <h1>carmara y geolocalizacin</h1>
+      <p id=""></p>
+      <video id="video" autoplay></video><br /><br />
+      <button id="btn-photo">Tomar foto</button><br /><br />
+
+      <canvas id="canvas"></canvas>
+
+      <p id="coords">—</p>
+      <div id="map"></div>
+      <a id="google" href="https://www.google.com/maps" target="_blank">
+        Ver en Google Maps
+      </a>
+    </div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="./app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker
+          .register("./sw.js")
+          .then(() => console.log("Service Worker registrado"))
+          .catch((err) => console.error("Error SW", err));
+      }
+    </script>
+  </body>
+</html>
